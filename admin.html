@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>پنل مدیریت بگ لیدی</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Tahoma, sans-serif;
+    background: #fff7fa;
+    color: #333;
+}
+
+.box {
+    width: 90%;
+    max-width: 550px;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #ddd;
+    box-sizing: border-box;
+}
+
+h1 {
+    color: #d63384;
+    text-align: center;
+}
+
+h2 {
+    color: #d63384;
+}
+
+input,
+textarea,
+select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin: 7px 0;
+
+    box-sizing: border-box;
+
+    border: 1px solid #ddd;
+
+    border-radius: 10px;
+
+    font-family: Tahoma;
+
+}
+
+textarea {
+    min-height: 90px;
+}
+
+button {
+
+    width: 100%;
+
+    padding: 13px;
+
+    margin-top: 8px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #d63384;
+
+    color: white;
+
+    font-family: Tahoma;
+
+    font-weight: bold;
+
+}
+
+button.delete {
+
+    background: #dc3545;
+
+}
+
+button.gray {
+
+    background: #777;
+
+}
+
+.stats {
+
+    margin: 15px 0;
+
+    padding: 15px;
+
+    background: #fff7fa;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    line-height: 2;
+
+}
+
+.product-card,
+.order-card {
+
+    margin-top: 20px;
+
+    padding: 15px;
+
+    background: #fff7fa;
+
+    border-radius: 12px;
+
+    box-shadow: 0 2px 8px #ddd;
+
+}
+
+.product-card img {
+
+    width: 100%;
+
+    height: 220px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+}
+
+.order-card {
+
+    background: white;
+
+}
+
+.status-select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    border: 1px solid #ddd;
+
+    font-family: Tahoma;
+
+}
+
+.section {
+
+    display: none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="login" class="box">
+
+    <h1>
+        👜 بگ لیدی
+    </h1>
+
+    <h3 style="text-align:center;">
+        ورود مدیر
+    </h3>
+
+    <input
+        id="user"
+        placeholder="نام کاربری"
+    >
+
+    <input
+        id="pass"
+        type="password"
+        placeholder="رمز عبور"
+    >
+
+    <button onclick="login()">
+        🔐 ورود
+    </button>
+
+</div>
+
+
+<div id="panel"
+     class="box"
+     style="display:none;">
+
+    <h1>
+        پنل مدیریت بگ لیدی
+    </h1>
+
+    <div id="orderStats"
+         class="stats">
+    </div>
+
+    <button onclick="showProductsSection()">
+        👜 مدیریت محصولات
+    </button>
+
+    <button onclick="showOrders()">
+        📦 مدیریت سفارش‌ها
+    </button>
+
+    <button onclick="openAdd()">
+        ➕ افزودن محصول
+    </button>
+
+    <button
+        onclick="logout()"
+        class="gray"
+    >
+        🚪 خروج از پنل
+    </button>
+
+
+    <div id="productsSection"
+         class="section">
+
+        <h2>
+            👜 محصولات
+        </h2>
+
+        <div id="products">
+        </div>
+
+    </div>
+
+
+    <div id="addForm"
+         class="section">
+
+        <h2>
+            ➕ محصول جدید
+        </h2>
+
+        <input
+            id="name"
+            placeholder="نام محصول"
+        >
+
+        <input
+            id="price"
+            type="number"
+            placeholder="قیمت به تومان"
+        >
+
+<input
+    id="stock"
+    type="number"
+    min="0"
+    placeholder="تعداد موجودی کالا"
+>
+        <select id="category">
+
+            <option value="bag">
+                👜 کیف زنانه
+            </option>
+
+            <option value="accessory">
+                💎 اکسسوری
+            </option>
+
+        </select>
+
+        <textarea
+            id="desc"
+            placeholder="توضیحات محصول"
+        ></textarea>
+
+        <p>
+            🖼️ انتخاب عکس محصول
+        </p>
+
+        <input
+            id="image"
+            type="file"
+            accept="image/*"
+        >
+
+        <button onclick="saveProduct()">
+            💾 ذخیره محصول
+        </button>
+
+        <button
+            onclick="showProductsSection()"
+            class="gray"
+        >
+            ↩️ بازگشت
+        </button>
+
+    </div>
+
+
+    <div id="editForm"
+         class="section">
+
+        <h2>
+            ✏️ ویرایش محصول
+        </h2>
+
+        <input
+            id="editName"
+            placeholder="نام محصول"
+        >
+
+        <input
+            id="editPrice"
+            type="number"
+            placeholder="قیمت"
+        >
+
+<input
+    id="editStock"
+    type="number"
+    min="0"
+    placeholder="تعداد موجودی کالا"
+>
+        
+        <textarea
+            id="editDesc"
+            placeholder="توضیحات"
+        ></textarea>
+
+        <p>
+            🖼️ عکس جدید - اختیاری
+        </p>
+
+        <input
+            id="editImage"
+            type="file"
+            accept="image/*"
+        >
+
+        <button onclick="saveEdit()">
+            💾 ذخیره تغییرات
+        </button>
+
+        <button
+            onclick="showProductsSection()"
+            class="gray"
+        >
+            ↩️ انصراف
+        </button>
+
+    </div>
+
+
+    <div id="ordersSection"
+         class="section">
+
+        <h2>
+            📦 سفارش‌های مشتریان
+        </h2>
+
+        <div id="ordersList">
+        </div>
+
+    </div>
+
+</div>
+<script>
+
+let editId = null;
+
+
+/* ورود مدیر */
+
+function login() {
+
+    let user =
+        document.getElementById("user").value.trim();
+
+    let pass =
+        document.getElementById("pass").value;
+
+
+    if (
+        user === "admin" &&
+        pass === "1234"
+    ) {
+
+        document.getElementById("login")
+            .style.display = "none";
+
+        document.getElementById("panel")
+            .style.display = "block";
+
+        showProductsSection();
+
+        updateOrderStats();
+
+    }
+
+    else {
+
+        alert(
+            "نام کاربری یا رمز اشتباه است."
+        );
+
+    }
+
+}
+
+
+/* خروج */
+
+function logout() {
+
+    document.getElementById("panel")
+        .style.display = "none";
+
+    document.getElementById("login")
+        .style.display = "block";
+
+}
+
+
+/* نمایش محصولات */
+
+function showProductsSection() {
+
+    hideSections();
+
+    document.getElementById("productsSection")
+        .style.display = "block";
+
+    showProducts();
+
+}
+
+
+/* افزودن محصول */
+
+function openAdd() {
+
+    hideSections();
+
+    document.getElementById("addForm")
+        .style.display = "block";
+
+}
+
+
+/* مخفی کردن بخش‌ها */
+
+function hideSections() {
+
+    document.getElementById("productsSection")
+        .style.display = "none";
+
+    document.getElementById("addForm")
+        .style.display = "none";
+
+    document.getElementById("editForm")
+        .style.display = "none";
+
+    document.getElementById("ordersSection")
+        .style.display = "none";
+
+}
+
+
+/* ذخیره محصول */
+
+function saveProduct() {
+
+    let name =
+        document.getElementById("name")
+        .value.trim();
+
+    let price =
+        document.getElementById("price")
+        .value;
+let stock =
+    document.getElementById("stock")
+    .value;
+    let category =
+        document.getElementById("category")
+        .value;
+
+    let desc =
+        document.getElementById("desc")
+        .value.trim();
+
+    let file =
+        document.getElementById("image")
+        .files[0];
+
+
+    if (!name || !price || !stock || !file) {
+
+        alert(
+            "نام، قیمت و عکس را وارد کن."
+        );
+
+        return;
+
+    }
+
+
+    let reader =
+        new FileReader();
+
+
+    reader.onload = function(e) {
+
+        let products =
+            JSON.parse(
+                localStorage.getItem(
+                    "bagLadyProducts"
+                )
+            ) || [];
+
+
+        products.push({
+
+            id: Date.now(),
+
+            name: name,
+
+            price: Number(price),
+            
+            stock: Number(stock),
+            
+            category: category,
+
+            description: desc,
+
+            image: e.target.result
+
+        });
+
+
+        localStorage.setItem(
+            "bagLadyProducts",
+            JSON.stringify(products)
+        );
+
+
+        alert(
+            "✅ محصول با موفقیت ذخیره شد."
+        );
+
+
+        document.getElementById("name")
+            .value = "";
+
+        document.getElementById("price")
+            .value = "";
+        
+        document.getElementById("stock")
+            .value = "";
+      
+        document.getElementById("desc")
+            .value = "";
+
+        document.getElementById("image")
+            .value = "";
+
+
+        showProductsSection();
+
+    };
+
+
+    reader.readAsDataURL(file);
+
+}
+
+
+/* نمایش محصولات */
+
+function showProducts() {
+
+    let products =
+        JSON.parse(
+            localStorage.getItem(
+                "bagLadyProducts"
+            )
+        ) || [];
+
+
+    let box =
+        document.getElementById("products");
+
+
+    if (products.length === 0) {
+
+        box.innerHTML =
+            "<p>هنوز محصولی اضافه نشده است.</p>";
+
+        return;
+
+    }
+
+
+    let html = "";
+
+
+    products.forEach(function(product) {
+
+        html += `
+
+        <div class="product-card">
+
+            <img
+                src="${product.image}"
+                alt="${product.name}"
+            >
+
+            <h3>
+                ${product.name}
+            </h3>
+
+            <p>
+                💰 ${product.price.toLocaleString()}
+                تومان
+            </p>
+   
+     <p>
+                           📦 موجودی:
+    ${product.stock ?? 0}
+    عدد
+     </p>
+        
+       <p>
+                ${product.description}
+       </p>
+
+            <button
+                onclick="editProduct(${product.id})"
+            >
+                ✏️ ویرایش محصول
+            </button>
+
+            <button
+                onclick="deleteProduct(${product.id})"
+                class="delete"
+            >
+                🗑️ حذف محصول
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+
+    box.innerHTML = html;
+
+}
+
+
+/* حذف محصول */
+
+function deleteProduct(id) {
+
+    let products =
+        JSON.parse(
+            localStorage.getItem(
+                "bagLadyProducts"
+            )
+        ) || [];
+
+
+    let ok =
+        confirm(
+            "آیا مطمئنی می‌خواهی این محصول حذف شود؟"
+        );
+
+
+    if (!ok) {
+
+        return;
+
+    }
+
+
+    products =
+        products.filter(function(product) {
+
+            return product.id !== id;
+
+        });
+
+
+    localStorage.setItem(
+        "bagLadyProducts",
+        JSON.stringify(products)
+    );
+
+
+    showProducts();
+
+}
+
+
+/* شروع ویرایش */
+
+function editProduct(id) {
+
+    let products =
+        JSON.parse(
+            localStorage.getItem(
+                "bagLadyProducts"
+            )
+        ) || [];
+
+
+    let product =
+        products.find(function(item) {
+
+            return item.id === id;
+
+        });
+
+
+    if (!product) {
+
+        alert(
+            "محصول پیدا نشد."
+        );
+
+        return;
+
+    }
+
+
+    editId = id;
+
+
+    document.getElementById("editName")
+        .value = product.name;
+
+    document.getElementById("editPrice")
+        .value = product.price;
+
+    document.getElementById("editStock")
+        .value = product.stock ?? 0;
+   
+     document.getElementById("editDesc")
+        .value = product.description;
+
+    document.getElementById("editImage")
+        .value = "";
+
+
+    hideSections();
+
+
+    document.getElementById("editForm")
+        .style.display = "block";
+
+}
+/* ذخیره ویرایش محصول */
+
+function saveEdit() {
+
+    if (editId === null) {
+
+        return;
+
+    }
+
+
+    let products =
+        JSON.parse(
+            localStorage.getItem(
+                "bagLadyProducts"
+            )
+        ) || [];
+
+
+    let product =
+        products.find(function(item) {
+
+            return item.id === editId;
+
+        });
+
+
+    if (!product) {
+
+        alert(
+            "محصول پیدا نشد."
+        );
+
+        return;
+
+    }
+
+
+    let name =
+        document.getElementById("editName")
+        .value.trim();
+
+    let price =
+        document.getElementById("editPrice")
+        .value;
+
+    let stock =
+       document.getElementById("editStock")
+    .value;
+   
+     let desc =
+        document.getElementById("editDesc")
+        .value.trim();
+
+
+    if (!name || !price || stock === "") {
+
+        alert(
+            "نام و قیمت را وارد کن."
+        );
+
+        return;
+
+    }
+
+
+    product.name = name;
+
+    product.price = Number(price);
+
+    product.stock = Number(stock);
+   
+    product.description = desc;
+
+
+    let file =
+        document.getElementById("editImage")
+        .files[0];
+
+
+    if (file) {
+
+        let reader =
+            new FileReader();
+
+
+        reader.onload = function(e) {
+
+            product.image =
+                e.target.result;
+
+            finishEdit(products);
+
+        };
+
+
+        reader.readAsDataURL(file);
+
+    }
+
+    else {
+
+        finishEdit(products);
+
+    }
+
+}
+
+
+/* پایان ویرایش */
+
+function finishEdit(products) {
+
+    localStorage.setItem(
+        "bagLadyProducts",
+        JSON.stringify(products)
+    );
+
+
+    alert(
+        "✅ تغییرات محصول ذخیره شد."
+    );
+
+
+    editId = null;
+
+
+    showProductsSection();
+
+}
+
+
+/* نمایش سفارش‌ها */
+
+function showOrders() {
+
+    hideSections();
+
+
+    document.getElementById("ordersSection")
+        .style.display = "block";
+
+
+    loadOrders();
+
+}
+
+
+/* بارگذاری سفارش‌ها */
+
+function loadOrders() {
+
+    let orders =
+        JSON.parse(
+            localStorage.getItem(
+                "bagLadyOrders"
+            )
+        ) || [];
+
+
+    let box =
+        document.getElementById(
+            "ordersList"
+        );
+
+
+    if (orders.length === 0) {
+
+        box.innerHTML = `
+
+            <p style="text-align:center;">
+                هنوز سفارشی ثبت نشده است.
+            </p>
+
+        `;
+
+        updateOrderStats();
+
+        return;
+
+    }
+
+
+    let html = "";
+
+
+    orders.forEach(function(order) {
+
+        let itemsText = "";
+
+
+        if (Array.isArray(order.items)) {
+
+            order.items.forEach(
+                function(item) {
+
+                    itemsText +=
+                        "👜 " +
+                        item.name +
+                        " × " +
+                        item.quantity +
+                        "<br>";
+
+                }
+            );
+
+        }
+
+
+        let status =
+            order.status ||
+            "در انتظار بررسی";
+
+
+        html += `
+
+        <div class="order-card">
+
+            <h3 style="color:#d63384;">
+                📦 سفارش شماره ${order.id}
+            </h3>
+
+            <p>
+                👤 نام:
+                ${order.name || "-"}
+            </p>
+
+            <p>
+                📱 شماره:
+                ${order.phone || "-"}
+            </p>
+
+            <p>
+                🏠 آدرس:
+                ${order.address || "-"}
+            </p>
+
+            <p>
+                🛍️ محصولات:
+                <br>
+                ${itemsText}
+            </p>
+
+            <p>
+                💰 مبلغ:
+                ${
+                    Number(order.total || 0)
+                    .toLocaleString()
+                }
+                تومان
+            </p>
+
+            <p>
+                🕐 تاریخ:
+                ${order.date || "-"}
+            </p>
+
+            <p>
+                📌 وضعیت سفارش:
+            </p>
+
+            <select
+                class="status-select"
+                onchange="
+                    changeOrderStatus(
+                        '${order.id}',
+                        this.value
+                    )
+                "
+            >
+
+                <option
+                    value="در انتظار بررسی"
+                    ${
+                        status === "در انتظار بررسی"
+                        ? "selected"
+                        : ""
+                    }
+                >
+                    🟡 در انتظار بررسی
+                </option>
+
+                <option
+                    value="تأیید شده"
+                    ${
+                        status === "تأیید شده"
+                        ? "selected"
+                        : ""
+                    }
+                >
+                    🔵 تأیید شده
+                </option>
+
+                <option
+                    value="ارسال شده"
+                    ${
+                        status === "ارسال شده"
+                        ? "selected"
+                        : ""
+                    }
+                >
+                    🚚 ارسال شده
+                </option>
+
+                <option
+                    value="تحویل شده"
+                    ${
+                        status === "تحویل شده"
+                        ? "selected"
+                        : ""
+                    }
+                >
+                    🟢 تحویل شده
+                </option>
+
+                <option
+                    value="لغو شده"
+                    ${
+                        status === "لغو شده"
+                        ? "selected"
+                        : ""
+                    }
+                >
+                    🔴 لغو شده
+                </option>
+
+            </select>
+
+
+            <button
+                onclick="
+                    deleteOrder('${order.id}')
+                "
+                class="delete"
+            >
+                🗑️ حذف سفارش
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+
+    box.innerHTML = html;
+
+
+    updateOrderStats();
+
+}
+
+
+/* تغییر وضعیت سفارش */
+
+function changeOrderStatus(id, newStatus) {
+
+    let orders =
+        JSON.parse(
+            localStorage.getItem(
+                "bagLadyOrders"
+            )
+        ) || [];
+
+
+    let found = false;
+
+
+    orders.forEach(function(order) {
+
+        if (
+            String(order.id) ===
+            String(id)
+        ) {
+
+            order.status =
+                newStatus;
+
+            found = true;
+
+        }
+
+    });
+
+
+    if (!found) {
+
+        alert(
+            "❌ سفارش پیدا نشد."
+        );
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+        "bagLadyOrders",
+        JSON.stringify(orders)
+    );
+
+
+    alert(
+        "✅ وضعیت سفارش ذخیره شد."
+    );
+
+
+    loadOrders();
+
+}
+
+
+/* حذف سفارش */
+
+function deleteOrder(id) {
+
+    let ok =
+        confirm(
+            "آیا مطمئنی می‌خواهی این سفارش حذف شود؟"
+        );
+
+
+    if (!ok) {
+
+        return;
+
+    }
+
+
+    let orders =
+        JSON.parse(
+            localStorage.getItem(
+                "bagLadyOrders"
+            )
+        ) || [];
+
+
+    orders =
+        orders.filter(function(order) {
+
+            return String(order.id) !==
+                   String(id);
+
+        });
+
+
+    localStorage.setItem(
+        "bagLadyOrders",
+        JSON.stringify(orders)
+    );
+
+
+    loadOrders();
+
+}
+
+
+/* آمار سفارش‌ها */
+
+function updateOrderStats() {
+
+    let orders =
+        JSON.parse(
+            localStorage.getItem(
+                "bagLadyOrders"
+            )
+        ) || [];
+
+
+    let waiting = 0;
+
+    let approved = 0;
+
+    let shipped = 0;
+
+    let delivered = 0;
+
+    let cancelled = 0;
+
+
+    orders.forEach(function(order) {
+
+        let status =
+            order.status ||
+            "در انتظار بررسی";
+
+
+        if (
+            status === "در انتظار بررسی"
+        ) {
+
+            waiting++;
+
+        }
+
+        else if (
+            status === "تأیید شده"
+        ) {
+
+            approved++;
+
+        }
+
+        else if (
+            status === "ارسال شده"
+        ) {
+
+            shipped++;
+
+        }
+
+        else if (
+            status === "تحویل شده"
+        ) {
+
+            delivered++;
+
+        }
+
+        else if (
+            status === "لغو شده"
+        ) {
+
+            cancelled++;
+
+        }
+
+    });
+
+
+    document.getElementById(
+        "orderStats"
+    ).innerHTML =
+
+        "📦 کل سفارش‌ها: " +
+        orders.length +
+
+        "<br>🟡 در انتظار: " +
+        waiting +
+
+        "<br>🔵 تأیید شده: " +
+        approved +
+
+        "<br>🚚 ارسال شده: " +
+        shipped +
+
+        "<br>🟢 تحویل شده: " +
+        delivered +
+
+        "<br>🔴 لغو شده: " +
+        cancelled;
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>بگ لیدی | فروشگاه کیف و اکسسوری زنانه</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #fff7fa;
+    color: #333;
+}
+
+header {
+    background: #d63384;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+header p {
+    margin: 8px 0 0;
+}
+
+nav {
+    background: white;
+    padding: 13px;
+    text-align: center;
+    box-shadow: 0 2px 8px #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: #d63384;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.search-box {
+    width: 94%;
+    max-width: 600px;
+    margin: 20px auto 10px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-family: Tahoma;
+    font-size: 15px;
+    outline: none;
+}
+
+.categories {
+    width: 94%;
+    max-width: 900px;
+    margin: 15px auto;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    border: none;
+    background: white;
+    color: #d63384;
+    padding: 10px 16px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px #ddd;
+    font-family: Tahoma;
+    font-weight: bold;
+}
+
+.category-btn.active {
+    background: #d63384;
+    color: white;
+}
+
+.section-title {
+    text-align: center;
+    color: #d63384;
+    margin: 20px 0 10px;
+}
+
+#products {
+    width: 94%;
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    padding: 15px 0 30px;
+}
+
+.product {
+    background: white;
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px #ddd;
+    text-align: center;
+}
+
+.product img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.product h2 {
+    font-size: 18px;
+    margin: 15px 0 8px;
+}
+
+.description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.price {
+    color: #d63384;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.main-btn {
+    width: 90%;
+    padding: 13px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.add {
+    background: #d63384;
+    color: white;
+}
+
+.buy {
+    background: #ffc1d9;
+    color: #7a1748;
+}
+
+#noProducts {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    color: #777;
+}
+#cart {
+    display: none;
+    background: white;
+    width: 90%;
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.cart-item img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.cart-info {
+    flex: 1;
+}
+
+.cart-info h3 {
+    margin: 0 0 7px;
+    font-size: 15px;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 9px;
+    flex-wrap: wrap;
+}
+
+.quantity button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: #ffd9e7;
+    color: #d63384;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.remove {
+    background: #ffe5ed !important;
+    color: #d63384 !important;
+    width: auto !important;
+    padding: 5px 10px;
+    font-size: 13px !important;
+}
+
+.total {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff0f5;
+    border-radius: 10px;
+    color: #d63384;
+    font-size: 19px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.checkout {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #198754;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    color: #777;
+    padding: 25px;
+}
+
+#orderForm {
+    display: none;
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+#orderForm h2 {
+    text-align: center;
+    color: #d63384;
+}
+
+.input-box {
+    width: 100%;
+    padding: 13px;
+    margin: 7px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: Tahoma;
+    font-size: 15px;
+}
+
+textarea.input-box {
+    resize: none;
+}
+
+.order-total {
+    background: #fff0f5;
+    color: #d63384;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.final-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #25D366;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.back-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 10px;
+    background: #eee;
+    color: #555;
+    font-size: 15px;
+}
+.product-details {
+    display: none;
+    width: 94%;
+    max-width: 700px;
+    margin: 25px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px #ddd;
+    text-align: center;
+}
+
+.product-details img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.product-details h2 {
+    color: #d63384;
+    margin: 18px 0 10px;
+}
+
+.details-description {
+    line-height: 2;
+    color: #666;
+    margin: 15px 0;
+}
+
+.details-price {
+    color: #d63384;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 20px;
+}
+
+.details-btn {
+    width: 90%;
+    padding: 14px;
+    margin: 6px;
+    border: none;
+    border-radius: 10px;
+    background: #d63384;
+    color: white;
+    font-family: Tahoma;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.details-back {
+    background: #eee;
+    color: #555;
+}
+.order-tracking {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 20px 0;
+    position: relative;
+}
+
+.track-step {
+    text-align: center;
+    width: 25%;
+    position: relative;
+    z-index: 2;
+}
+
+.track-icon {
+    width: 35px;
+    height: 35px;
+    margin: auto;
+    border-radius: 50%;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.track-step.active .track-icon {
+    background: #d63384;
+    color: white;
+}
+
+.track-step.active .track-title {
+    color: #d63384;
+    font-weight: bold;
+}
+
+.track-title {
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.track-line {
+    position: absolute;
+    top: 17px;
+    right: 12%;
+    left: 12%;
+    height: 4px;
+    background: #ddd;
+    z-index: 1;
+}
+.order-status {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-waiting {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-approved {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-shipped {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.status-delivered {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #dc2626;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>👜 بگ لیدی</h1>
+
+    <p>
+        فروشگاه کیف و اکسسوری زنانه
+    </p>
+
+</header>
+
+<nav>
+
+    <button onclick="showProducts()">
+        🛍 محصولات
+    </button>
+
+    &nbsp;&nbsp;&nbsp;
+
+    <button onclick="showCart()">
+        🛒 سبد خرید
+    <button
+    onclick="showUserPanel()"
+    style="
+        padding:10px;
+        border:none;
+        border-radius:10px;
+        background:#d63384;
+        color:white;
+        font-family:Tahoma;
+    "
+>
+    👤 حساب من
+</button>
+            (<span id="cartCount">0</span>)
+    </button>
+
+</nav>
+
+<div class="search-box">
+
+    <input
+        id="searchInput"
+        type="text"
+        placeholder="🔎 جستجوی محصول..."
+        oninput="searchProducts()"
+    >
+
+</div>
+
+<div class="categories">
+
+    <button
+        class="category-btn active"
+        onclick="filterCategory('all', this)"
+    >
+        همه محصولات
+    </button>
+
+    <button
+        class="category-btn"
+        onclick="filterCategory('bag', this)"
+    >
+        👜 کیف زنانه
+    </button>
+
+    <button
+        class="category-btn"
+        onclick="filterCategory('accessory', this)"
+    >
+        💎 اکسسوری
+    </button>
+
+</div>
+
+<h2 class="section-title">
+    محصولات بگ لیدی
+</h2>
+
+<div id="products"></div>
+
+<div id="productDetails" class="product-details">
+
+    <img id="detailsImage" src="" alt="">
+
+    <h2 id="detailsName"></h2>
+
+    <div id="detailsDescription"
+         class="details-description">
+    </div>
+
+    <div id="detailsPrice"
+         class="details-price">
+    </div>
+
+   <div
+    id="detailsStock"
+    style="
+        margin:10px 0;
+        font-weight:bold;
+        font-size:16px;
+    "
+>
+</div>
+    <button
+        class="details-btn"
+        onclick="addDetailsToCart()"
+    >
+        🛒 افزودن به سبد خرید
+    </button>
+
+    <button
+        class="details-btn details-back"
+        onclick="show(Products()"
+    >
+        ↩️ بازگشت به محصولات
+    </button>
+
+</div>
+<div id="noProducts">
+    😔 محصولی پیدا نشد.
+</div>
+<div id="userPanel"
+     style="
+        display:none;
+        width:92%;
+        max-width:600px;
+        margin:25px auto;
+        background:white;
+        padding:20px;
+        border-radius:15px;
+        box-shadow:0 3px 12px #ddd;
+     ">
+
+    <h2 style="color:#d63384;">
+        👤 حساب کاربری من
+    </h2>
+
+    <input
+        id="userName"
+        placeholder="نام شما"
+    >
+
+    <input
+        id="userPhone"
+        placeholder="شماره موبایل"
+    >
+
+    <button onclick="saveUser()">
+        💾 ذخیره اطلاعات
+    </button>
+
+    <h3>
+        📦 سفارش‌های من
+    </h3>
+
+    <div id="myOrders">
+        هنوز سفارشی ثبت نشده است.
+    </div>
+
+    <button
+        onclick="closeUserPanel()"
+        style="background:#777;"
+    >
+        ↩️ بازگشت به فروشگاه
+    </button>
+
+</div>
+<div id="cart">
+
+    <h2 style="text-align:center;color:#d63384;">
+        🛒 سبد خرید شما
+    </h2>
+
+    <div id="cartItems"></div>
+
+    <div
+        class="total"
+        id="total"
+    >
+        جمع کل: ۰ تومان
+    </div>
+
+    <button
+        class="checkout"
+        onclick="checkout()"
+    >
+        💳 ادامه و ثبت سفارش
+    </button>
+
+</div>
+
+<div id="orderForm">
+
+    <h2>
+        📝 ثبت سفارش
+    </h2>
+
+    <input
+        id="customerName"
+        class="input-box"
+        type="text"
+        placeholder="نام و نام خانوادگی"
+    >
+
+    <input
+        id="customerPhone"
+        class="input-box"
+        type="tel"
+        placeholder="شماره موبایل"
+    >
+
+    <textarea
+        id="customerAddress"
+        class="input-box"
+        rows="4"
+        placeholder="آدرس کامل"
+    ></textarea>
+
+    <textarea
+        id="customerNote"
+        class="input-box"
+        rows="3"
+        placeholder="توضیحات سفارش - اختیاری"
+    ></textarea>
+
+    <div
+        id="orderTotal"
+        class="order-total"
+    >
+        مبلغ نهایی سفارش
+    </div>
+
+    <button
+        class="final-btn"
+        onclick="finalOrder()"
+    >
+        📱 ارسال سفارش در واتساپ
+    </button>
+
+    <button
+        class="back-btn"
+        onclick="showCart()"
+    >
+        ↩️ بازگشت به سبد خرید
+    </button>
+
+</div>
+<script>
+
+const productsList = [
+
+    {
+        id: 1,
+        name: "کیف زنانه مدل ۱",
+        category: "bag",
+        price: 850000,
+        image: "bag1.jpg",
+        description: "کیف زنانه شیک و مناسب استفاده روزمره"
+    },
+
+    {
+        id: 2,
+        name: "کیف زنانه مدل ۲",
+        category: "bag",
+        price: 950000,
+        image: "bag1.jpg",
+        description: "کیف زنانه مجلسی و شیک"
+    },
+
+    {
+        id: 3,
+        name: "کیف دستی مدل ۳",
+        category: "bag",
+        price: 750000,
+        image: "bag1.jpg",
+        description: "کیف دستی زیبا برای استفاده روزانه"
+    },
+
+    {
+        id: 4,
+        name: "اکسسوری زنانه مدل ۴",
+        category: "accessory",
+        price: 350000,
+        image: "bag1.jpg",
+        description: "اکسسوری شیک و مناسب هدیه"
+    }
+
+];
+
+const whatsappNumber = "989012401144";
+
+let cart =
+    JSON.parse(
+        localStorage.getItem("bagLadyCart")
+    ) || [];
+
+let currentCategory = "all";
+
+
+function saveCart() {
+
+    localStorage.setItem(
+        "bagLadyCart",
+        JSON.stringify(cart)
+    );
+
+}
+
+
+function renderProducts(list) {
+
+    const products =
+        document.getElementById("products");
+
+    const noProducts =
+        document.getElementById("noProducts");
+
+    if (list.length === 0) {
+
+        products.innerHTML = "";
+
+        noProducts.style.display = "block";
+
+        return;
+    }
+
+    noProducts.style.display = "none";
+
+    let html = "";
+
+    list.forEach(function(product) {
+
+        html += `
+
+        <div class="product">
+
+            <img
+                src="${product.image}"
+                alt="${product.name}"
+            >
+
+            <h2
+    onclick="showProductDetails(${product.id})"
+    style="cursor:pointer;"
+>
+    ${product.name}
+</h2>
+
+            <div class="description">
+                ${product.description}
+            </div>
+
+            <div class="price">
+                ${product.price.toLocaleString()}
+                تومان
+            </div>
+
+           <div style="
+             margin:8px 0;
+            font-weight:bold;
+">
+    📦 موجودی:
+    ${product.stock ?? 0}
+    عدد
+</div>
+           
+             ${
+    Number(product.stock ?? 0) > 0
+    ? `
+
+        <button
+            class="main-btn add"
+            onclick="addToCart(${product.id})"
+        >
+            🛒 افزودن به سبد خرید
+        </button>
+
+        <button
+            class="main-btn buy"
+            onclick="buyNow(${product.id})"
+        >
+            ⚡ خرید محصول
+        </button>
+
+    `
+    : `
+
+        <button
+            class="main-btn"
+            disabled
+            style="
+                background:#999;
+                cursor:not-allowed;
+            "
+        >
+            ❌ ناموجود
+        </button>
+
+    `
+}
+
+        </div>
+
+        `;
+
+    });
+
+    products.innerHTML = html;
+
+}
+
+
+function filterCategory(category, button) {
+
+    currentCategory = category;
+
+    document
+        .querySelectorAll(".category-btn")
+        .forEach(function(btn) {
+
+            btn.classList.remove("active");
+
+        });
+
+    button.classList.add("active");
+
+    searchProducts();
+
+}
+
+
+function searchProducts() {
+
+    let text =
+        document.getElementById("searchInput")
+        .value
+        .trim()
+        .toLowerCase();
+
+    let filtered =
+        productsList.filter(function(product) {
+
+            let categoryMatch =
+                currentCategory === "all" ||
+                product.category === currentCategory;
+
+            let searchMatch =
+    product.name
+        .toLowerCase()
+        .includes(text) ||
+
+    product.description
+        .toLowerCase()
+        .includes(text) ||
+
+    (
+        product.category === "bag" &&
+        "کیف".includes(text)
+    ) ||
+
+    (
+        product.category === "accessory" &&
+        "اکسسوری".includes(text)
+    );
+
+            return categoryMatch && searchMatch;
+
+        });
+
+    renderProducts(filtered);
+
+}
+
+
+
+
+function buyNow(productId) {
+
+    addToCart(productId);
+
+    showCart();
+
+}
+function addToCart(productId) {
+
+    let product =
+        productsList.find(
+            item => item.id === productId
+        );
+
+    if (!product) {
+
+        alert("محصول پیدا نشد.");
+
+        return;
+
+    }
+
+    let stock =
+        Number(product.stock ?? 0);
+
+    let item =
+        cart.find(
+            item => item.id === productId
+        );
+
+    let currentQuantity =
+        item ? Number(item.quantity) : 0;
+
+    if (currentQuantity >= stock) {
+
+        alert(
+            "❌ موجودی این محصول کافی نیست."
+        );
+
+        return;
+
+    }
+
+    if (item) {
+
+        item.quantity++;
+
+    } else {
+
+        cart.push({
+
+            id: product.id,
+
+            name: product.name,
+
+            price: product.price,
+
+            image: product.image,
+
+            quantity: 1
+
+        });
+
+    }
+
+    saveCart();
+
+    updateCartCount();
+
+    alert(
+        product.name +
+        " به سبد خرید اضافه شد 🛒"
+    );
+
+}
+
+function updateCartCount() {
+
+    let count = 0;
+
+    cart.forEach(function(item) {
+
+        count += item.quantity;
+
+    });
+
+    document.getElementById(
+        "cartCount"
+    ).innerText = count;
+
+}
+
+
+function showProducts() {
+
+    document.getElementById(
+        "products"
+    ).style.display = "grid";
+
+    document.querySelector(
+        ".section-title"
+    ).style.display = "block";
+
+    document.querySelector(
+        ".search-box"
+    ).style.display = "block";
+
+    document.querySelector(
+        ".categories"
+    ).style.display = "flex";
+
+    document.getElementById(
+        "cart"
+    ).style.display = "none";
+
+    document.getElementById(
+        "orderForm"
+    ).style.display = "none";
+
+    window.scrollTo(0, 0);
+
+}
+
+
+function showCart() {
+
+    document.getElementById(
+        "products"
+    ).style.display = "none";
+
+    document.querySelector(
+        ".section-title"
+    ).style.display = "none";
+
+    document.querySelector(
+        ".search-box"
+    ).style.display = "none";
+
+    document.querySelector(
+        ".categories"
+    ).style.display = "none";
+
+    document.getElementById(
+        "cart"
+    ).style.display = "block";
+
+    document.getElementById(
+        "orderForm"
+    ).style.display = "none";
+
+    renderCart();
+
+    window.scrollTo(0, 0);
+
+}
+
+
+function renderCart() {
+
+    const cartItems =
+        document.getElementById("cartItems");
+
+    const totalElement =
+        document.getElementById("total");
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML =
+            '<div class="empty">سبد خرید شما خالی است 🛒</div>';
+
+        totalElement.innerText =
+            "جمع کل: ۰ تومان";
+
+        return;
+    }
+
+    let html = "";
+
+    let total = 0;
+
+    cart.forEach(function(item, index) {
+
+        let itemTotal =
+            item.price * item.quantity;
+
+        total += itemTotal;
+
+        html += `
+
+        <div class="cart-item">
+
+            <img
+    src="${item.image}"
+    alt="${item.name}"
+    onclick="showProductDetails(${item.id})"
+    style="cursor:pointer;"
+>
+
+            <div class="cart-info">
+
+                <h3>
+                    ${item.name}
+                </h3>
+
+                <div>
+                    ${item.price.toLocaleString()}
+                    تومان
+                </div>
+
+                <div class="quantity">
+
+                    <button
+                        onclick="increase(${index})"
+                    >
+                        +
+                    </button>
+
+                    <span>
+                        ${item.quantity}
+                    </span>
+
+                    <button
+                        onclick="decrease(${index})"
+                    >
+                        -
+                    </button>
+
+                    <button
+                        class="remove"
+                        onclick="removeItem(${index})"
+                    >
+                        حذف
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    cartItems.innerHTML = html;
+
+    totalElement.innerText =
+        "جمع کل: " +
+        total.toLocaleString() +
+        " تومان";
+
+}
+
+
+function increase(index) {
+
+    let item = cart[index];
+
+    let product =
+        productsList.find(function(product) {
+
+            return product.id === item.id;
+
+        });
+
+    if (!product) {
+        return;
+    }
+
+    let stock =
+        Number(product.stock ?? 0);
+
+    if (item.quantity >= stock) {
+
+        alert(
+            "❌ بیشتر از موجودی این محصول نمی‌توانید انتخاب کنید."
+        );
+
+        return;
+    }
+
+    item.quantity++;
+
+    saveCart();
+
+    updateCartCount();
+
+    renderCart();
+
+}
+
+
+function decrease(index) {
+
+    if (cart[index].quantity > 1) {
+
+        cart[index].quantity--;
+
+    } else {
+
+        cart.splice(index, 1);
+
+    }
+
+    saveCart();
+
+    updateCartCount();
+
+    renderCart();
+
+}
+
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    saveCart();
+
+    updateCartCount();
+
+    renderCart();
+
+}
+
+
+function checkout() {
+
+    if (cart.length === 0) {
+
+        alert(
+            "سبد خرید شما خالی است."
+        );
+
+        return;
+    }
+
+    document.getElementById(
+        "products"
+    ).style.display = "none";
+
+    document.querySelector(
+        ".section-title"
+    ).style.display = "none";
+
+    document.querySelector(
+        ".search-box"
+    ).style.display = "none";
+
+    document.querySelector(
+        ".categories"
+    ).style.display = "none";
+
+    document.getElementById(
+        "cart"
+    ).style.display = "none";
+
+    document.getElementById(
+        "orderForm"
+    ).style.display = "block";
+
+    let total = 0;
+
+    cart.forEach(function(item) {
+
+        total +=
+            item.price * item.quantity;
+
+    });
+
+    document.getElementById(
+        "orderTotal"
+    ).innerText =
+        "مبلغ نهایی سفارش: " +
+        total.toLocaleString() +
+        " تومان";
+
+    window.scrollTo(0, 0);
+
+}
+
+
+function finalOrder() {
+
+    let name =
+        document.getElementById(
+            "customerName"
+        ).value.trim();
+
+    let phone =
+        document.getElementById(
+            "customerPhone"
+        ).value.trim();
+
+    let address =
+        document.getElementById(
+            "customerAddress"
+        ).value.trim();
+
+    let note =
+        document.getElementById(
+            "customerNote"
+        ).value.trim();
+
+    if (name === "") {
+
+        alert(
+            "لطفاً نام و نام خانوادگی را وارد کنید."
+        );
+
+        return;
+    }
+
+    if (phone === "") {
+
+        alert(
+            "لطفاً شماره موبایل را وارد کنید."
+        );
+
+        return;
+    }
+
+    if (address === "") {
+
+        alert(
+            "لطفاً آدرس کامل را وارد کنید."
+        );
+
+        return;
+    }
+
+    let total = 0;
+
+    let orderItems = "";
+
+    cart.forEach(function(item) {
+
+        let itemTotal =
+            item.price * item.quantity;
+
+        total += itemTotal;
+
+        orderItems +=
+            "\n👜 " +
+            item.name +
+            " × " +
+            item.quantity +
+            " = " +
+            itemTotal.toLocaleString() +
+            " تومان";
+
+    });
+
+    let message =
+        "🛍 سفارش جدید از بگ لیدی" +
+
+        "\n\n" +
+
+        "👤 نام مشتری: " +
+        name +
+
+        "\n📱 شماره موبایل: " +
+        phone +
+
+        "\n🏠 آدرس:" +
+        "\n" +
+        address +
+
+        "\n\n📦 محصولات:" +
+        orderItems +
+
+        "\n\n💰 مبلغ نهایی: " +
+        total.toLocaleString() +
+        " تومان";
+
+    if (note !== "") {
+
+        message +=
+            "\n\n📝 توضیحات:" +
+            "\n" +
+            note;
+
+    }
+let orders =
+    JSON.parse(
+        localStorage.getItem("bagLadyOrders")
+    ) || [];
+
+orders.push({
+
+    id: Date.now(),
+
+    name: name,
+
+    phone: phone,
+
+    address: address,
+
+    note: note,
+
+    items: cart.map(function(item) {
+
+        return {
+
+            name: item.name,
+
+            price: item.price,
+
+            quantity: item.quantity
+
+        };
+
+    }),
+
+    total: total,
+
+    date: new Date().toLocaleString("fa-IR"),
+
+    status: "در انتظار بررسی"
+
+});
+
+localStorage.setItem(
+    "bagLadyOrders",
+    JSON.stringify(orders)
+);
+   
+   // خالی کردن سبد خرید بعد از ثبت سفارش
+
+cart = [];
+
+localStorage.removeItem("bagLadyCart");
+
+updateCartCount();
+
+// کم کردن موجودی بعد از ثبت نهایی سفارش
+
+cart.forEach(function(item) {
+
+    let product =
+        productsList.find(
+            function(product) {
+                return product.id === item.id;
+            }
+        );
+
+    if (product) {
+
+        product.stock =
+            Math.max(
+                0,
+                Number(product.stock ?? 0) -
+                Number(item.quantity)
+            );
+
+    }
+
+});
+
+localStorage.setItem(
+    "bagLadyProducts",
+    JSON.stringify(productsList)
+);
+     let whatsappURL =
+        "https://wa.me/" +
+        whatsappNumber +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.location.href =
+        whatsappURL;
+
+}
+
+
+let savedProducts =
+    JSON.parse(
+        localStorage.getItem("bagLadyProducts")
+    ) || [];
+
+if (savedProducts.length > 0) {
+
+    productsList.push(...savedProducts);
+
+}
+
+renderProducts(productsList);
+
+updateCartCount();
+let selectedProductId = null;
+
+function showProductDetails(productId) {
+
+    let product = productsList.find(
+        item => item.id === productId
+    );
+
+    if (!product) {
+        return;
+    }
+
+    selectedProductId = productId;
+
+    document.getElementById("products").style.display = "none";
+
+    document.querySelector(".section-title").style.display = "none";
+
+    document.querySelector(".search-box").style.display = "none";
+
+    document.querySelector(".categories").style.display = "none";
+
+    document.getElementById("noProducts").style.display = "none";
+
+    document.getElementById("cart").style.display = "none";
+
+    document.getElementById("orderForm").style.display = "none";
+
+    document.getElementById("productDetails").style.display = "block";
+
+    document.getElementById("detailsImage").src = product.image;
+
+    document.getElementById("detailsImage").alt = product.name;
+
+    document.getElementById("detailsName").innerText = product.name;
+
+    document.getElementById("detailsDescription").innerText =
+        product.description;
+
+    document.getElementById("detailsPrice").innerText =
+        product.price.toLocaleString() + " تومان";
+
+let detailsStock =
+    document.getElementById("detailsStock");
+
+if (detailsStock) {
+
+    let stock =
+        Number(product.stock ?? 0);
+
+    detailsStock.innerText =
+        "📦 موجودی: " +
+        stock +
+        " عدد";
+
+}
+    window.scrollTo(0, 0);
+}
+
+
+function addDetailsToCart() {
+
+    if (selectedProductId !== null) {
+
+        addToCart(selectedProductId);
+
+        showCart();
+
+    }
+
+}
+function showUserPanel() {
+
+    document.getElementById("products")
+        .style.display = "none";
+
+    document.getElementById("productDetails")
+        .style.display = "none";
+
+    document.getElementById("cart")
+        .style.display = "none";
+
+    document.getElementById("userPanel")
+        .style.display = "block";
+
+
+    let user =
+        JSON.parse(
+            localStorage.getItem("bagLadyUser")
+        );
+
+
+    if (user) {
+
+        document.getElementById("userName")
+            .value = user.name;
+
+        document.getElementById("userPhone")
+            .value = user.phone;
+
+    }
+
+
+    showMyOrders();
+
+}
+
+
+function saveUser() {
+
+    let name =
+        document.getElementById("userName")
+        .value
+        .trim();
+
+    let phone =
+        document.getElementById("userPhone")
+        .value
+        .trim();
+
+
+    if (!name || !phone) {
+
+        alert(
+            "نام و شماره موبایل را وارد کن."
+        );
+
+        return;
+
+    }
+
+
+    let user = {
+
+        name: name,
+
+        phone: phone
+
+    };
+
+
+    localStorage.setItem(
+        "bagLadyUser",
+        JSON.stringify(user)
+    );
+
+
+    alert(
+        "✅ اطلاعات شما ذخیره شد."
+    );
+
+
+    showMyOrders();
+
+}
+
+
+function closeUserPanel() {
+
+    document.getElementById("userPanel")
+        .style.display = "none";
+
+    document.getElementById("products")
+        .style.display = "block";
+
+}
+
+
+function showMyOrders() {
+
+    let user =
+        JSON.parse(
+            localStorage.getItem("bagLadyUser")
+        );
+
+
+    let orders =
+        JSON.parse(
+            localStorage.getItem("bagLadyOrders")
+        ) || [];
+
+
+    let box =
+        document.getElementById("myOrders");
+
+
+    if (!user) {
+
+        box.innerHTML =
+            "ابتدا نام و شماره موبایل خود را ذخیره کنید.";
+
+        return;
+
+    }
+
+
+    let myOrders =
+    orders.filter(function(order) {
+
+        return String(order.phone).trim() ===
+               String(user.phone).trim();
+
+    });
+
+
+    if (myOrders.length === 0) {
+
+        box.innerHTML =
+            "هنوز سفارشی برای شما ثبت نشده است.";
+
+        return;
+
+    }
+
+
+    let html = "";
+
+
+    myOrders.forEach(function(order) {
+
+        html += `
+
+        <div style="
+            margin-top:12px;
+            padding:12px;
+            background:#fff7fa;
+            border-radius:10px;
+        ">
+
+            📦 سفارش شماره: ${order.id}
+
+<br>
+
+🕐 تاریخ:
+${order.date}
+
+<br>
+
+💰 مبلغ:
+${order.total.toLocaleString()}
+تومان
+
+<br>
+
+📌 وضعیت فعلی:
+
+<span class="order-status ${
+    order.status === "در انتظار بررسی"
+        ? "status-waiting"
+        : order.status === "تأیید شده"
+        ? "status-approved"
+        : order.status === "ارسال شده"
+        ? "status-shipped"
+        : order.status === "تحویل شده"
+        ? "status-delivered"
+        : order.status === "لغو شده"
+        ? "status-cancelled"
+        : "status-waiting"
+}">
+    ${order.status || "در انتظار بررسی"}
+</span>
+${order.status === "لغو شده" ? `
+    <div style="
+        margin:15px 0;
+        padding:12px;
+        background:#ffe5e5;
+        color:#dc3545;
+        border-radius:10px;
+        text-align:center;
+        font-weight:bold;
+    ">
+        ❌ این سفارش لغو شده است.
+    </div>
+` : `
+<div class="order-tracking">
+
+    <div class="track-line"></div>
+
+    <div class="track-step ${order.status === "در انتظار بررسی" || order.status === "تأیید شده" || order.status === "ارسال شده" || order.status === "تحویل شده" ? "active" : ""}">
+        <div class="track-icon">
+            🛒
+        </div>
+        <div class="track-title">
+            ثبت سفارش
+        </div>
+    </div>
+
+    <div class="track-step ${order.status === "تأیید شده" || order.status === "ارسال شده" || order.status === "تحویل شده" ? "active" : ""}">
+        <div class="track-icon">
+            ✅
+        </div>
+        <div class="track-title">
+            تأیید شده
+        </div>
+    </div>
+
+    <div class="track-step ${order.status === "ارسال شده" || order.status === "تحویل شده" ? "active" : ""}">
+        <div class="track-icon">
+            🚚
+        </div>
+        <div class="track-title">
+            ارسال شده
+        </div>
+    </div>
+
+    <div class="track-step ${order.status === "تحویل شده" ? "active" : ""}">
+        <div class="track-icon">
+            📦
+        </div>
+        <div class="track-title">
+            تحویل شده
+        </div>
+    </div>
+
+</div>
+
+`}
+
+<br>
+
+🛍️ محصولات:
+
+<br>
+
+${order.items.map(function(item) {
+
+    return "👜 " +
+        item.name +
+        " × " +
+        item.quantity;
+
+}).join("<br>")}
+
+        </div>
+
+        `;
+
+    });
+
+
+    box.innerHTML = html;
+
+}
+</script>
+
+</body>
+
+</html>
